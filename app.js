@@ -413,7 +413,7 @@ function render({ navigate = false, focusSelector } = {}) {
   document.title = title + ' · ' + t().product;
   main.innerHTML = route === 'home' ? home()
     : `<div class="page"><a class="back" href="${link('home')}">${t().home}</a>
-      <header class="page-heading"><div class="page-heading-copy"><span class="page-emblem">${icon(route)}</span><p class="section-eyebrow">${t().product}</p><h1 class="page-title" tabindex="-1">${title}</h1><p class="lead">${route === 'referral' ? '' : t()[route + 'Lead']}</p></div><img class="page-dragon" src="./dragon-mascot.webp" width="180" height="180" alt="" aria-hidden="true"></header>${pageContent[route]()}</div>`;
+      <header class="page-heading"><div class="page-heading-copy"><span class="page-emblem">${icon(route)}</span><p class="section-eyebrow">${t().product}</p><h1 class="page-title" tabindex="-1">${title}</h1><p class="lead">${route === 'referral' ? '' : t()[route + 'Lead']}</p></div><img class="page-dragon" src="./dragon-mascot.webp?v=china-20261216" width="180" height="180" alt="" aria-hidden="true"></header>${pageContent[route]()}</div>`;
 
   if (focusSelector) {
     const target = main.querySelector(focusSelector);
@@ -479,7 +479,7 @@ async function copyMemo(kind) {
 
 let pdfResources;
 async function createPdfBytes(model) {
-  if (!pdfResources) pdfResources=Promise.all([import('./vendor/pdf-generator.js'),fetch('./assets/guide-font.ttf').then(response=>{if(!response.ok)throw new Error('Font download failed');return response.arrayBuffer();})]).catch(error=>{pdfResources=undefined;throw error;});
+  if (!pdfResources) pdfResources=Promise.all([import('./vendor/pdf-generator.js?v=china-20261216'),fetch('./assets/guide-font.ttf?v=china-20261216').then(response=>{if(!response.ok)throw new Error('Font download failed');return response.arrayBuffer();})]).catch(error=>{pdfResources=undefined;throw error;});
   const [generator,font]=await pdfResources;return generator.makePdf(model,font);
 }
 function downloadPdf(bytes,filename) {
