@@ -2,11 +2,11 @@
 
 Сайт работает без входа. Пример для гостиницы во Владивостоке:
 
-https://vtb-travel-payment-guide.balancedmochi32.chatgpt.site/#home?city=vladivostok&lang=zh&partner=hotel_demo&source=hotel
+https://radmirsu.github.io/vtb-travel-guide/#home?city=vladivostok&lang=zh&partner=hotel_demo&source=hotel
 
 Пример для туроператора с открытием сценария аэропорта:
 
-https://vtb-travel-payment-guide.balancedmochi32.chatgpt.site/#airport?city=vladivostok&lang=zh&partner=operator_demo&source=operator
+https://radmirsu.github.io/vtb-travel-guide/#airport?city=vladivostok&lang=zh&partner=operator_demo&source=operator
 
 Параметры находятся после `#route?`. Параметры перед `#` тоже читаются, однако генератор ссылок использует единый формат выше.
 
@@ -27,3 +27,5 @@ https://vtb-travel-payment-guide.balancedmochi32.chatgpt.site/#airport?city=vlad
 Параметры подготавливают интеграцию аналитики, но серверного счётчика посещений нет. Статистика не собирается и не имитируется. Для будущего учёта нужно отдельно согласовать события и хранение агрегированных данных. Параметры фрагмента URL автоматически не попадают в обычные HTTP access logs.
 
 Москва сохранена как общий сценарий: конкретный аэропорт и отделение не выбраны. Локальные сведения Владивостока к Москве не применяются. Для нового города нужно добавить подтверждённые записи в content.js и city-data.js, затем проверить сайт и все пять PDF.
+
+Общий QR ведёт на https://radmirsu.github.io/vtb-travel-guide/ без партнёрской атрибуции. QR гостиницы и ссылка туроператора используют тот же хост с прежними city, lang, partner и source. Домен обновлён по QR, предоставленному пользователем 16.12.2026.
