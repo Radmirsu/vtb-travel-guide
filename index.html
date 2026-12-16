@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="双语俄罗斯旅行支付指南 · Двуязычный гид по оплате в России">
+  <title>俄罗斯旅行支付指南 · ВТБ. Плати в путешествии</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" id="brand"><span class="wordmark" aria-hidden="true">ВТБ</span><span id="brand-label">俄罗斯旅行支付指南</span></a>
+      <div class="language" id="language" role="group" aria-label="语言">
+        <button type="button" data-lang="zh" lang="zh-Hans" aria-pressed="true">简体中文</button>
+        <button type="button" data-lang="ru" lang="ru" aria-pressed="false">Русский</button>
+      </div>
+    </div>
+  </header>
+  <button id="guide-help-trigger" class="guide-help-trigger" type="button" aria-haspopup="dialog" aria-controls="guide-help" aria-expanded="false" hidden>
+    <img src="./dragon-mascot.webp" alt="" width="44" height="44">
+    <span></span>
+  </button>
+  <main id="main" class="container main"></main>
+  <footer class="footer"><div class="container footer-inner" id="footer"></div></footer>
+  <dialog id="guide-help" class="guide-help" aria-labelledby="guide-help-title" aria-describedby="guide-help-intro">
+    <div class="guide-help-head">
+      <img src="./dragon-mascot.webp" alt="" width="74" height="74">
+      <div>
+        <h2 id="guide-help-title"></h2>
+        <p id="guide-help-intro"></p>
+      </div>
+      <form method="dialog"><button class="guide-help-close" type="submit" data-close-help autofocus>×</button></form>
+    </div>
+    <nav id="guide-help-topics" class="choice-grid"></nav>
+    <p id="guide-help-project" class="guide-help-project"></p>
+  </dialog>
+  <dialog class="phrase-dialog" id="phrase-dialog" aria-labelledby="phrase-title">
+    <div class="dialog-head">
+      <h2 id="phrase-title"></h2>
+      <form method="dialog"><button class="control" type="submit" data-close-phrase autofocus></button></form>
+    </div>
+    <section class="spoken"><h3 id="phrase-ru-label"></h3><p id="phrase-ru" lang="ru"></p></section>
+    <section class="translation"><h3 id="phrase-zh-label"></h3><p id="phrase-zh" lang="zh-Hans"></p></section>
+    <div class="controls phrase-controls"><button class="control" type="button" data-copy-phrase></button><button class="control primary" type="button" data-save-phrase></button></div>
+  </dialog>
+  <dialog class="phrase-dialog" id="memo-dialog" aria-labelledby="memo-title">
+    <div class="dialog-head">
+      <h2 id="memo-title"></h2>
+      <form method="dialog"><button class="control" type="submit" data-close-memo></button></form>
+    </div>
+    <p id="memo-instructions"></p>
+    <textarea readonly aria-labelledby="memo-title" aria-describedby="memo-instructions" rows="10"></textarea>
+  </dialog>
+  <dialog id="referral-dialog" class="referral-full" aria-label="Код обращения / 服务编号"></dialog>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
