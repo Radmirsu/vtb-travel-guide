@@ -1,3 +1,4 @@
+import {icon,clouds} from './visuals.js';
 import { branch, cities, phones, phrases, resources } from './content.js';
 import { buildPlan, fundKeys, taskKeys } from './trip.js';
 import { copy } from './localization.js';
@@ -18,7 +19,7 @@ const notice = document.querySelector('#notice');
 const phraseDialog = document.querySelector('#phrase-dialog');
 const memoDialog = document.querySelector('#memo-dialog');
 const scenarios = ['exchange', 'problem', 'prepare', 'departure'];
-const symbols = { exchange: '⇄', problem: '!', prepare: '✓', departure: '↗' };
+const symbols = Object.fromEntries(scenarios.map(key=>[key,icon(key)]));
 const referralStore = createReferralStore({ getItem: key => localStorage.getItem(key), setItem: (key,value) => localStorage.setItem(key,value) });
 const referralDialog = document.querySelector('#referral-dialog');
 let firstLocation = true;
@@ -131,16 +132,10 @@ function home() {
       <span><strong>${label}</strong><small>${subtitle}</small></span>
 </a>`;
   });
-  return `<section class="hero"><div class="hero-copy"><h1 tabindex="-1">${t().heading}</h1><p>${t().intro}</p></div>
-    <div class="hero-art" aria-hidden="true"><div class="exchange-mark"><span class="coin">¥</span>
-    <span class="exchange-arrow">→</span><span class="coin">₽</span></div></div></section>
-    <a class="airport-entry" href="${link('airport')}">
-      <span class="symbol" aria-hidden="true">✈</span>
-      <span><strong>${t().airportTitle}</strong><small>${cities[selectedCity][lang]}</small></span>
-
-    </a>
-    ${cityPicker()}<section aria-labelledby="actions-title"><h2 class="section-title" id="actions-title">${t().actionsTitle}</h2>
-    <div class="action-grid">${cards.join('')}</div></section>`;
+  return `<section class="hero campaign-hero"><div class="hero-visual" aria-hidden="true"><picture><source media="(max-width: 690px)" srcset="./assets/art/travel-hero-small.webp"><img src="./assets/art/travel-hero.webp" width="1536" height="1024" alt="" fetchpriority="high"></picture></div>
+    <div class="hero-copy"><p class="hero-eyebrow">${t().product}</p><h1 tabindex="-1">${t().heading}</h1><p>${t().intro}</p><div class="hero-actions"><a class="control primary" href="${link('exchange')}">${t().actions.exchange[0]}</a><a class="control hero-secondary" href="${link('prepare')}">${t().actions.prepare[0]}</a></div></div>${clouds}</section>
+    <div class="home-tools">${cityPicker()}<a class="airport-entry" href="${link('airport')}"><span class="symbol" aria-hidden="true">${icon('airport')}</span><span><strong>${t().airportTitle}</strong><small>${cities[selectedCity][lang]}</small></span></a></div>
+    <section class="home-navigation" aria-labelledby="actions-title"><h2 class="section-title" id="actions-title">${t().actionsTitle}</h2><div class="action-grid">${cards.join('')}</div></section>`;
 }
 
 function cityPicker() {
@@ -403,6 +398,7 @@ const pageContent = { exchange, problem: paymentProblem, prepare, departure, air
 
 function render({ navigate = false, focusSelector } = {}) {
   document.documentElement.lang = htmlLang(lang);
+  document.body.dataset.route = route;
   document.querySelector('#brand-label').textContent = t().brand;
   brand.href = link('home');
   language.setAttribute('aria-label', t().language);
@@ -417,7 +413,7 @@ function render({ navigate = false, focusSelector } = {}) {
   document.title = title + ' · ' + t().product;
   main.innerHTML = route === 'home' ? home()
     : `<div class="page"><a class="back" href="${link('home')}">${t().home}</a>
-      <h1 class="page-title" tabindex="-1">${title}</h1><p class="lead">${route === 'referral' ? '' : t()[route + 'Lead']}</p>${pageContent[route]()}</div>`;
+      <header class="page-heading"><div class="page-heading-copy"><span class="page-emblem">${icon(route)}</span><p class="section-eyebrow">${t().product}</p><h1 class="page-title" tabindex="-1">${title}</h1><p class="lead">${route === 'referral' ? '' : t()[route + 'Lead']}</p></div><img class="page-dragon" src="./dragon-mascot.webp" width="180" height="180" alt="" aria-hidden="true"></header>${pageContent[route]()}</div>`;
 
   if (focusSelector) {
     const target = main.querySelector(focusSelector);
